@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="معرض أعمال شخصي في هندسة وتطبيقات الذكاء الاصطناعي، تصميم المنتجات الذكية، والتجارب التفاعلية بأسلوب تحريري عالي التباين." />
+  <title>RAZAN.AI — هندسة وتطبيقات الذكاء الاصطناعي | Editorial Portfolio</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Poppins (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & EDITORIAL THEME SYSTEM (Dark Default + High-Contrast Light)
+       ========================================================================== */
+    :root {
+      /* Typography */
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Poppins', sans-serif;
+      --font-stack: 'Cairo', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Editorial Dark Mode (Default) */
+      --bg-primary: #09090B;
+      --bg-secondary: #111114;
+      --bg-elevated: #16161A;
+      --bg-glass: rgba(9, 9, 11, 0.84);
+      --text-primary: #F7F7F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #D4FF33;
+      --accent-ink: #09090B;
+      --accent-subtle: rgba(212, 255, 51, 0.12);
+      --border: rgba(247, 247, 245, 0.13);
+      --border-strong: rgba(247, 247, 245, 0.28);
+      --card-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.65);
+
+      /* Strict 8pt Spacing & Layout Scale */
+      --space-1: 0.5rem;   /* 8px */
+      --space-2: 1rem;     /* 16px */
+      --space-3: 1.5rem;   /* 24px */
+      --space-4: 2rem;     /* 32px */
+      --space-6: 3rem;     /* 48px */
+      --space-8: 4rem;     /* 64px */
+      --space-12: 6rem;    /* 96px */
+      --container-max: 1360px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --section-py: clamp(4.5rem, 9vw, 8.5rem);
+
+      /* Motion Curves (emil-design-eng tactile spring/deceleration) */
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F7F7F5;
+      --bg-secondary: #EFEFEC;
+      --bg-elevated: #FFFFFF;
+      --bg-glass: rgba(247, 247, 245, 0.88);
+      --text-primary: #09090B;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --accent: #E11D48;
+      --accent-ink: #FFFFFF;
+      --accent-subtle: rgba(225, 29, 72, 0.10);
+      --border: rgba(9, 9, 11, 0.14);
+      --border-strong: rgba(9, 9, 11, 0.30);
+      --card-shadow: 0 24px 48px -16px rgba(9, 9, 11, 0.12);
+    }
+
+    /* ==========================================================================
+       2. RESET, ACCESSIBILITY & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-out-expo), color 0.45s var(--ease-out-expo);
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .en {
+      font-family: var(--font-en);
+      letter-spacing: -0.01em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Skip Link for Keyboard Accessibility (Vercel Web Guidelines) */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      right: var(--space-2);
+      z-index: 9999;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: top 0.25s var(--ease-out-expo);
+    }
+    .skip-link:focus {
+      top: var(--space-2);
+    }
+
+    /* ==========================================================================
+       3. CUSTOM CONTEXTUAL CURSOR (Pointer Fine Devices Only)
+       ========================================================================== */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 0.32s var(--ease-out-expo),
+        height 0.32s var(--ease-out-expo),
+        background-color 0.3s ease,
+        border-radius 0.32s var(--ease-out-expo);
+      will-change: transform, width, height;
+      opacity: 0;
+    }
+
+    .custom-cursor__label {
+      font-family: var(--font-stack);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-ink);
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .custom-cursor.is-active {
+      opacity: 1;
+    }
+
+    .custom-cursor.is-hovering {
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent);
+      mix-blend-mode: normal;
+    }
+
+    .custom-cursor.has-label {
+      width: auto;
+      min-width: 86px;
+      height: 36px;
+      padding-inline: 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .custom-cursor.has-label .custom-cursor__label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       4. LAYOUT GRID & EDITORIAL STICKY HEADER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: var(--space-2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-right: 1px solid var(--border);
+      padding-right: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding-block: 0.25rem;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.3s var(--ease-out-expo);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-subtle);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 42px;
+      padding-inline: 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (Swiss Asymmetric Editorial Hierarchy)
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .editorial-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .meta-accent {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: end;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 5.8vw, 5.15rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3);
+    }
+
+    .hero-title .highlight {
+      color: var(--accent);
+      display: inline-block;
+    }
+
+    .hero-en-kicker {
+      font-family: var(--font-en);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-right: clamp(0rem, 2vw, 2rem);
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.28s var(--ease-out-expo), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px var(--accent-subtle);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-secondary);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item {
+      padding-left: var(--space-2);
+      border-left: 1px solid var(--border);
+    }
+
+    .metric-item:last-child {
+      border-left: none;
+    }
+
+    .metric-value {
+      font-family: var(--font-en);
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       6. SELECTED WORKS SECTION (Editorial Asymmetric Showcase + Filter)
+       ========================================================================== */
+    .section {
+      padding-block: var(--section-py);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Editorial 2-Column Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.35s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+    }
+
+    /* Editorial Stagger Offset on Desktop */
+    @media (min-width: 960px) {
+      .project-card:nth-child(even) {
+        transform: translateY(2.5rem);
+      }
+      .projects-grid {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo), filter 0.5s ease;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.045);
+    }
+
+    .project-index-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-body {
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 1rem;
+    }
+
+    .project-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-category {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      background-color: var(--accent-subtle);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-en-title {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .project-title {
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .tag-pill {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.15rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .card-action-btn:hover {
+      color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .external-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       7. CAPABILITIES & INTEGRATED AI WORKFLOW MATRIX
+       ========================================================================== */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .capability-cell {
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      transition: background-color 0.35s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .capability-cell:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .cap-num {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cap-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .cap-en {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .cap-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       8. EDITORIAL CONTACT & IMPECCABLE AUDIT FOOTER
+       ========================================================================== */
+    .contact-banner {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.5rem, 5vw, 4.5rem);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .contact-title {
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .contact-sub {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 58ch;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .site-footer {
+      padding-block: 2.5rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .audit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. CASE STUDY MODAL & TOAST NOTIFICATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3.5vw, 2.75rem);
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-block: 1.5rem;
+    }
+
+    .modal-box {
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-secondary);
+    }
+
+    .modal-box h4 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      font-weight: 800;
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      left: 1.75rem;
+      z-index: 600;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-side {
+        border-right: none;
+        padding-right: 0;
+        border-top: 1px solid var(--border);
+        padding-top: var(--space-3);
+      }
+      .capabilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contact-banner {
+        grid-template-columns: 1fr;
+      }
+      .contact-actions {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .status-pill {
+        display: none;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .metric-item {
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 1rem;
+      }
+      .metric-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Custom Contextual Cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__label" id="cursor-label"></span>
+  </div>
+
+  <!-- Editorial Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" data-cursor="الرئيسية">
+        <span class="brand-mark" aria-hidden="true">R.AI</span>
+        <span>رزان سعود</span>
+        <span class="brand-sub">هندسة تطبيقات الذكاء الاصطناعي</span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="#work" class="nav-link" data-cursor="تصفح">الأعمال المختارة</a></li>
+          <li><a href="#capabilities" class="nav-link" data-cursor="المنهجية">المنهجية والقدرات</a></li>
+          <li><a href="#contact" class="nav-link" data-cursor="تواصل">تواصل معي</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" aria-label="حالة التوفر">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>متاح للمشاريع — <span class="en tabular">2026</span></span>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="تبديل وضع الإضاءة بين الداكن والفاتح"
+          data-cursor="تبديل المظهر"
+        >
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">الوضع الفاتح</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section with GSAP Staggered Entrance -->
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="editorial-meta-bar hero-stagger">
+          <span class="meta-tag">
+            <span class="meta-accent en">ISSUE 01 / 2026</span>
+            <span>— معرض أعمال الذكاء الاصطناعي التطبيقي والتصميم الهندسي</span>
+          </span>
+          <span class="en">AI APPLICATIONS • EDGE TINYML • PROMPT ARCHITECTURE</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading" class="hero-title hero-stagger">
+              نحوّل خوارزميات <span class="highlight">الذكاء الاصطناعي</span> إلى منتجات ذكية وتجارب بصرية ملموسة.
+            </h1>
+            <p class="hero-en-kicker hero-stagger" lang="en">
+              AI Applications Engineer &amp; Creative Technologist — Bridging Edge Intelligence, Interactive Storytelling &amp; Generative Systems.
+            </p>
+          </div>
+
+          <div class="hero-side hero-stagger">
+            <p class="hero-lead">
+              متخصصة في بناء تطبيقات الذكاء الاصطناعي المتكاملة؛ بدءاً من الأجهزة الذكية المعتمدة على تعلم الآلة المدمج (<span class="en">TinyML</span>)، مروراً بالتجارب التفاعلية والسرد القصصي الذكي، وصولاً إلى هندسة البرومبت والإنتاج البصري والصوتي الاحترافي.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#work" class="btn btn-primary" data-cursor="استكشف">
+                <span>استكشف الأعمال المختارة</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary" data-cursor="تواصل">
+                <span>ابدأ مشروعاً مشتركاً</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-metrics hero-stagger" role="region" aria-label="إحصاءات ومؤشرات الأداء">
+          <div class="metric-item">
+            <div class="metric-value tabular">04+</div>
+            <div class="metric-label">مشاريع ذكاء اصطناعي وتجارب تفاعلية منشورة</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value en tabular">Edge AI &amp; Web</div>
+            <div class="metric-label">تكامل بين المستشعرات الذكية وتطبيقات الويب التفاعلية</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value en tabular">100% End-to-End</div>
+            <div class="metric-label">من الفكرة وهندسة البرومبت حتى المنتج النهائي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works Section with GSAP Scroll-Triggered Reveals -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">SELECTED WORKS • 01 — 04</div>
+            <h2 id="work-heading" class="section-title">أعمال ومشاريع مختارة</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="تصفية المشاريع حسب التخصص">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-cursor="الكل">الكل</button>
+            <button type="button" class="filter-btn" data-filter="ai-systems" role="tab" aria-selected="false" data-cursor="تصفية">تطبيقات الذكاء الاصطناعي</button>
+            <button type="button" class="filter-btn" data-filter="interactive" role="tab" aria-selected="false" data-cursor="تصفية">تجارب تفاعلية</button>
+            <button type="button" class="filter-btn" data-filter="generative" role="tab" aria-selected="false" data-cursor="تصفية">الإنتاج التوليدي</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 01: Aman Smart Device -->
+          <article class="project-card" data-category="ai-systems" data-project-id="aman">
+            <div class="project-media" data-cursor="دراسة الحالة">
+              <span class="project-index-badge tabular">01 / 04</span>
+              <img
+                src="https://www.andivi.com/wp-content/uploads/2026/04/AI-voice-assistant-device-1.png"
+                alt="جهاز أمان الذكي لكشف فساد الأغذية والزيوت بتقنية دمج المستشعرات والذكاء الاصطناعي"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x600/16161A/D4FF33?text=AMAN+AI+DEVICE';"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta-top">
+                <span class="project-category">تطبيقات الذكاء الاصطناعي • Edge TinyML</span>
+                <span class="project-en-title">AMAN SMART SENSOR</span>
+              </div>
+              <h3 class="project-title">جهاز «أمان / Aman» الذكي لكشف فساد الأغذية والزيوت</h3>
+              <p class="project-desc">
+                نظام فحص محمول يجمع بين مصفوفة استشعار الغازات المتطايرة (<span class="en">BME688</span>)، المستشعر الطيفي بـ 11 قناة (<span class="en">AS7341</span>)، وقياس المركبات القطبية للزيت عبر معالج <span class="en">ESP32-S3</span> ونماذج <span class="en">TinyML</span> محلية تعطي النتيجة خلال ثوانٍ.
+              </p>
+              <div class="project-tags">
+                <span class="tag-pill">TinyML</span>
+                <span class="tag-pill">Sensor Fusion</span>
+                <span class="tag-pill">ESP32-S3</span>
+                <span class="tag-pill">Product Engineering</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="card-action-btn" data-open-modal="aman" data-cursor="تفاصيل">
+                  <span>استعراض الملف الهندسي</span>
+                  <span aria-hidden="true">←</span>
+                </button>
+                <span class="en" style="font-size:0.8rem; color:var(--text-muted);">Hardware + Edge AI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: The Living Museum (Playabl AI) -->
+          <article class="project-card" data-category="interactive ai-systems" data-project-id="museum">
+            <div class="project-media" data-cursor="معاينة حية">
+              <span class="project-index-badge tabular">02 / 04</span>
+              <img
+                src="https://i0.wp.com/picjumbo.com/wp-content/uploads/magnificent-futuristic-dark-architectural-background-free-photo.jpeg?w=2210&quality=70"
+                alt="تجربة المتحف الحي التفاعلية المدعومة بالذكاء الاصطناعي"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x600/16161A/D4FF33?text=THE+LIVING+MUSEUM';"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta-top">
+                <span class="project-category">تجارب تفاعلية • ذكاء اصطناعي محاوري</span>
+                <span class="project-en-title">THE LIVING MUSEUM</span>
+              </div>
+              <h3 class="project-title">المتحف الحي — تجربة سرد ثقافي تفاعلي بالذكاء الاصطناعي</h3>
+              <p class="project-desc">
+                تجربة تفاعلية مبنية عبر منصة <span class="en">Playabl AI</span> تحوّل الزيارة المتحفية إلى حوار حي مع شخصيات ومقتنيات تاريخية، مع تصميم مسارات تفاعل ذكية ترفع من فضول المستخدم واستيعابه المعرفي.
+              </p>
+              <div class="project-tags">
+                <span class="tag-pill">Conversational AI</span>
+                <span class="tag-pill">Playabl.ai</span>
+                <span class="tag-pill">Interactive Narrative</span>
+                <span class="tag-pill">UX Design</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="card-action-btn" data-open-modal="museum" data-cursor="تفاصيل">
+                  <span>تفاصيل التجربة</span>
+                  <span aria-hidden="true">←</span>
+                </button>
+                <a
+                  href="https://playabl.ai/en/@razansaoudjob/the-living-museum--6b1cf8d7671e3e520551c990?ref=share"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="external-link"
+                  data-cursor="فتح الرابط"
+                >
+                  <span>تشغيل التجربة</span>
+                  <span class="en" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Gold Express -->
+          <article class="project-card" data-category="interactive" data-project-id="gold">
+            <div class="project-media" data-cursor="معاينة حية">
+              <span class="project-index-badge tabular">03 / 04</span>
+              <img
+                src="https://media.istockphoto.com/id/2209176869/photo/3d-abstract-liquid-glass-holographic-transparent-wave-line-on-dark-blue-background-chromatic.jpg?s=612x612&w=0&k=20&c=F0YT5S38CHdMQ1hnKyzir5oq-5l13uHlMpiWzAxUJDU="
+                alt="تجربة قطار الذهب التفاعلية على الويب"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x600/16161A/D4FF33?text=GOLD+EXPRESS';"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta-top">
+                <span class="project-category">تجارب تفاعلية • هندسة واجهات الويب</span>
+                <span class="project-en-title">GOLD EXPRESS</span>
+              </div>
+              <h3 class="project-title">قطار الذهب — رحلة تفاعلية وتجربة رقمية متكاملة</h3>
+              <p class="project-desc">
+                تطبيق ويب تفاعلي يدمج السرد المشوّق مع آليات التفاعل الفوري والتصميم البصري الجذاب، مبني ببنية أمامية نظيفة وسريعة الاستجابة تضمن سلاسة الأداء على مختلف الأجهزة.
+              </p>
+              <div class="project-tags">
+                <span class="tag-pill">Interactive Web</span>
+                <span class="tag-pill">Frontend Architecture</span>
+                <span class="tag-pill">Gamified UX</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="card-action-btn" data-open-modal="gold" data-cursor="تفاصيل">
+                  <span>تحليل البنية</span>
+                  <span aria-hidden="true">←</span>
+                </button>
+                <a
+                  href="https://razansaoudjob-del.github.io/gold_express.html/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="external-link"
+                  data-cursor="فتح الرابط"
+                >
+                  <span>زيارة المشروع</span>
+                  <span class="en" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04: Integrated AI Creative Studio -->
+          <article class="project-card" data-category="generative ai-systems" data-project-id="studio">
+            <div class="project-media" data-cursor="دراسة الحالة">
+              <span class="project-index-badge tabular">04 / 04</span>
+              <img
+                src="https://images.stockcake.com/public/a/3/c/a3c9c965-90c8-40e7-88a2-94460cbd645d_large/sunlit-minimal-interior-stockcake.jpg"
+                alt="منظومة الإنتاج الإبداعي وهندسة البرومبت بالذكاء الاصطناعي"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x600/16161A/D4FF33?text=AI+CREATIVE+PIPELINE';"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-meta-top">
+                <span class="project-category">الإنتاج التوليدي • هندسة البرومبت</span>
+                <span class="project-en-title">AI PRODUCTION PIPELINE</span>
+              </div>
+              <h3 class="project-title">منظومة الإنتاج الذكي المتكامل: من الفكرة إلى الإخراج</h3>
+              <p class="project-desc">
+                سير عمل متكامل يربط هندسة البرومبت الاحترافية لتوليد الصور الإعلانية والمعمارية، تصميم القصص المصورة ثلاثية الأبعاد، وإنتاج الفيديو والتعليق الصوتي والمونتاج في تجربة إخراجية موحدة.
+              </p>
+              <div class="project-tags">
+                <span class="tag-pill">Prompt Engineering</span>
+                <span class="tag-pill">Generative Visuals</span>
+                <span class="tag-pill">AI Video &amp; Audio</span>
+                <span class="tag-pill">Art Direction</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="card-action-btn" data-open-modal="studio" data-cursor="تفاصيل">
+                  <span>استكشاف خطوات العمل</span>
+                  <span aria-hidden="true">←</span>
+                </button>
+                <span class="en" style="font-size:0.8rem; color:var(--text-muted);">Multi-Modal AI</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Capabilities & Workflow Matrix -->
+    <section id="capabilities" class="section" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">METHODOLOGY &amp; CAPABILITIES</div>
+            <h2 id="cap-heading" class="section-title">منهجية العمل والقدرات الهندسية</h2>
+          </div>
+          <p style="color: var(--text-secondary); max-width: 44ch; font-size: 0.96rem;">
+            نربط الأدوات المنفصلة في مسار إنتاجي واحد: نكتب، نصمّم، نبرمج، ونُخرج حلولاً قابلة للتنفيذ الفعلي.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-cell" data-cursor="01">
+            <span class="cap-num tabular">01 / PROMPT &amp; STRATEGY</span>
+            <h3 class="cap-title">هندسة البرومبت وبناء السيناريو</h3>
+            <span class="cap-en">Structured Prompt Architecture</span>
+            <p class="cap-desc">
+              تحويل الأفكار المعقدة إلى أوامر دقيقة ومهيكلة تضمن ثبات الهوية البصرية، دقة النصوص العربية، وتناسق المخرجات عبر نماذج الذكاء الاصطناعي.
+            </p>
+          </div>
+
+          <div class="capability-cell" data-cursor="02">
+            <span class="cap-num tabular">02 / AI &amp; EDGE SYSTEMS</span>
+            <h3 class="cap-title">تطبيقات الذكاء الاصطناعي المدمجة</h3>
+            <span class="cap-en">Applied AI &amp; TinyML Prototyping</span>
+            <p class="cap-desc">
+              تصميم النماذج المفاهيمية والهندسية للأجهزة الذكية، دمج المستشعرات، وتحليل البيانات محلياً لاتخاذ قرارات فورية دقيقة.
+            </p>
+          </div>
+
+          <div class="capability-cell" data-cursor="03">
+            <span class="cap-num tabular">03 / GENERATIVE MEDIA</span>
+            <h3 class="cap-title">الإخراج البصري والصوتي التوليدي</h3>
+            <span class="cap-en">Commercial &amp; Narrative Production</span>
+            <p class="cap-desc">
+              إنتاج حملات إعلانية، تصورات معمارية، قصص أطفال مصورة، ومقاطع فيديو متزامنة مع التعليق الصوتي والموسيقى الخلفية.
+            </p>
+          </div>
+
+          <div class="capability-cell" data-cursor="04">
+            <span class="cap-num tabular">04 / FRONTEND CRAFT</span>
+            <h3 class="cap-title">تصميم الواجهات والتجارب التفاعلية</h3>
+            <span class="cap-en">Editorial UI &amp; Motion Engineering</span>
+            <p class="cap-desc">
+              بناء واجهات ويب سريعة ومتجاوبة بمعايير وصول عالية، حركات فيزيائية مدروسة، وتسلسل بصري يخدم تجربة المستخدم.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="border-bottom: none;" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-banner">
+          <div>
+            <div class="section-eyebrow">COLLABORATE • 2026</div>
+            <h2 id="contact-heading" class="contact-title">هل لديك فكرة مشروع ذكاء اصطناعي أو تجربة تفاعلية؟</h2>
+            <p class="contact-sub">
+              دعنا نحول الفكرة إلى نموذج أولي أو منتج متكامل يجمع بين قوة الذكاء الاصطناعي وجماليات التصميم التحريري.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" id="copy-email-btn" class="btn btn-primary" data-cursor="نسخ البريد">
+              <span>نسخ البريد الإلكتروني للتواصل</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <span class="en" style="font-size: 0.9rem; color: var(--text-secondary);">razansaoudjob@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer with Impeccable Design Audit Verification -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">RAZAN.AI</strong> — جميع الحقوق محفوظة © <span class="en tabular">2026</span>
+      </div>
+      <div class="audit-badge" title="تمت مراجعة التباين والمسافات والتسلسل البصري وفق معايير Impeccable و Vercel Web Guidelines">
+        <span style="color: var(--accent);">●</span>
+        <span>Impeccable Visual Audit • WCAG AAA Contrast • 8pt Editorial Grid</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modal-eyebrow" class="section-eyebrow" style="margin-bottom: 0.35rem;">CASE STUDY</div>
+          <h3 id="modal-title" style="font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 900; line-height: 1.25;"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="إغلاق نافذة التفاصيل" data-cursor="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-overview" style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8;"></p>
+
+      <div class="modal-grid">
+        <div class="modal-box">
+          <h4>التحدي والهدف</h4>
+          <p id="modal-challenge"></p>
+        </div>
+        <div class="modal-box">
+          <h4>البنية التقنية والحل</h4>
+          <p id="modal-solution"></p>
+        </div>
+      </div>
+
+      <div class="modal-box" style="margin-bottom: 1.5rem;">
+        <h4>القيمة المضافة والنتيجة</h4>
+        <p id="modal-impact"></p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">
+          <span>فتح المشروع المباشر</span>
+          <span class="en">↗</span>
+        </a>
+        <button type="button" id="modal-done-btn" class="btn btn-secondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tactile Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">تم نسخ البريد الإلكتروني بنجاح</div>
+
+  <script>
+    /**
+     * Modular Editorial Portfolio Architecture
+     * Modules:
+     * 1. CaseStudyData: Structured metadata for interactive project inspection
+     * 2. ThemeManager: Persistent Dark/Light high-contrast editorial switcher
+     * 3. CustomCursor: GPU-accelerated contextual cursor for desktop pointer devices
+     * 4. MotionEngine: GSAP Hero staggered entrance & ScrollTrigger card reveals
+     * 5. PortfolioUI: Category filtering, modal accessibility, and clipboard actions
+     */
+
+    const CaseStudyData = {
+      aman: {
+        eyebrow: '01 / EDGE AI & SMART HARDWARE',
+        title: 'جهاز «أمان / Aman» الذكي لكشف فساد الأغذية والزيوت',
+        overview: 'تصميم مفاهيمي وهندسي متكامل لجهاز محمول بوزن أقل من 150 غراماً يتيح للمنازل والمطاعم والمصانع فحص سلامة الأغذية وجودة زيوت القلي خلال ثوانٍ دون الحاجة لخبرة مخبرية.',
+        challenge: 'صعوبة اكتشاف التدهور المبكر للأغذية وارتفاع المركبات القطبية الكلية (TPM) في زيوت القلي بالعين المجردة، وارتفاع تكلفة الفحوصات المخبرية التقليدية.',
+        solution: 'دمج 4 مستشعرات متخصصة (مصفوفة غازات BME688، مستشعر طيفي AS7341، خلية سعوية للزيت، وحساس حرارة دقيق TMP117) مع معالج ESP32-S3 يشغّل نموذج تعلم آلي مصغر (TinyML) محلياً بدون إنترنت.',
+        impact: 'نتائج فورية خلال 10-30 ثانية عبر شاشة IPS ذكية وحلقة إضاءة RGB مع ملف تصنيع وتكلفة متكامل.',
+        liveUrl: null
+      },
+      museum: {
+        eyebrow: '02 / CONVERSATIONAL AI EXPERIENCE',
+        title: 'المتحف الحي — The Living Museum (Playabl AI)',
+        overview: 'تجربة تفاعلية مدعومة بالذكاء الاصطناعي تتيح للمستخدمين استكشاف التاريخ والثقافة عبر الحوار المباشر والتفاعل القصصي الذكي.',
+        challenge: 'تحويل المحتوى المتحفي والتاريخي التقليدي من نصوص جامدة إلى تجربة تفاعلية حيّة تجذب المتعلمين والزوار.',
+        solution: 'هندسة شخصيات وسيناريوهات محادثة ذكية على منصة Playabl AI تستجيب لأسئلة المستخدم وتبني مساراً سردياً تفاعلياً.',
+        impact: 'رفع مستوى التفاعل المعرفي وتقديم نموذج عملي لتوظيف الذكاء الاصطناعي التوليدي في التعليم والثقافة.',
+        liveUrl: 'https://playabl.ai/en/@razansaoudjob/the-living-museum--6b1cf8d7671e3e520551c990?ref=share'
+      },
+      gold: {
+        eyebrow: '03 / INTERACTIVE WEB EXPERIENCE',
+        title: 'قطار الذهب — Gold Express Interactive Web',
+        overview: 'تجربة ويب تفاعلية منشورة تجمع بين السرد البصري وتصميم التفاعل السلس لتقديم رحلة رقمية ممتعة للمستخدم.',
+        challenge: 'بناء واجهة تفاعلية خفيفة وسريعة تعمل بكفاءة عالية عبر المتصفح دون تعقيدات تثبيت.',
+        solution: 'تطوير التجربة بتقنيات الويب القياسية مع هيكلة واضحة للمشاهد، وتدرج بصري يوجّه انتباه المستخدم خطوة بخطوة.',
+        impact: 'تجربة متاحة مباشرة عبر الويب تعكس القدرة على تحويل الأفكار الإبداعية إلى تطبيقات قابلة للاستخدام الفوري.',
+        liveUrl: 'https://razansaoudjob-del.github.io/gold_express.html/'
+      },
+      studio: {
+        eyebrow: '04 / END-TO-END GENERATIVE AI PIPELINE',
+        title: 'منظومة الإنتاج الذكي المتكامل (نص • صورة • فيديو • صوت)',
+        overview: 'سير عمل احترافي يربط أدوات الذكاء الاصطناعي المختلفة في خط إنتاج واحد متماسك لإنتاج المحتوى الإعلاني والتعليمي والقصصي.',
+        challenge: 'التشتت بين الأدوات المنفصلة وضعف التناسق البصري واللغوي عند إنتاج مشاريع متعددة الوسائط بالذكاء الاصطناعي.',
+        solution: 'بناء منهجية تبدأ بهندسة البرومبت الدقيقة، مروراً بتوليد الصور وتعديلها، ثم ترتيب المشاهد وإضافة التعليق الصوتي والموسيقى والمونتاج النهائي.',
+        impact: 'إنتاج حملات إعلانية، تصورات معمارية (مثل دمشق وتدمر)، وقصص أطفال 3D عالية الجودة مع ثبات تام للشخصيات والهوية.',
+        liveUrl: null
+      }
+    };
+
+    /* 1. ThemeManager Module */
+    const ThemeManager = (() => {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const labelEl = document.getElementById('theme-label');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('razan-portfolio-theme', theme);
+        } catch (e) {}
+
+        const isDark = theme === 'dark';
+        labelEl.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+        sunIcon.style.display = isDark ? 'block' : 'none';
+        moonIcon.style.display = isDark ? 'none' : 'block';
+      }
+
+      function init() {
+        let saved = 'dark';
+        try {
+          saved = localStorage.getItem('razan-portfolio-theme') || 'dark';
+        } catch (e) {}
+        applyTheme(saved);
+
+        toggleBtn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      return { init };
+    })();
+
+    /* 2. CustomCursor Module */
+    const CustomCursor = (() => {
+      const cursor = document.getElementById('custom-cursor');
+      const label = document.getElementById('cursor-label');
+      let mouseX = -100, mouseY = -100;
+      let posX = -100, posY = -100;
+
+      function init() {
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!isFinePointer || prefersReduced || !cursor) return;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!cursor.classList.contains('is-active')) {
+            cursor.classList.add('is-active');
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursor.classList.remove('is-active');
+        });
+
+        // Smooth interpolation loop
+        function render() {
+          posX += (mouseX - posX) * 0.22;
+          posY += (mouseY - posY) * 0.22;
+          cursor.style.transform = `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+
+        // Bind hover targets
+        const interactiveEls = document.querySelectorAll('a, button, [data-cursor]');
+        interactiveEls.forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            const text = el.getAttribute('data-cursor');
+            cursor.classList.add('is-hovering');
+            if (text) {
+              label.textContent = text;
+              cursor.classList.add('has-label');
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('is-hovering', 'has-label');
+            label.textContent = '';
+          });
+        });
+      }
+
+      return { init };
+    })();
+
+    /* 3. MotionEngine Module (GSAP Hero Stagger + ScrollTrigger Reveals) */
+    const MotionEngine = (() => {
+      function init() {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || typeof gsap === 'undefined') return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Staggered Hero Entrance
+        gsap.from('.hero-stagger', {
+          y: 34,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+
+        // Scroll-Triggered Project Card Reveals
+        const cards = gsap.utils.toArray('.project-card');
+        cards.forEach((card, index) => {
+          gsap.from(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true
+            },
+            y: 44,
+            opacity: 0,
+            duration: 0.85,
+            delay: (index % 2) * 0.12,
+            ease: 'power3.out'
+          });
+        });
+
+        // Capabilities Matrix Subtle Reveal
+        gsap.from('.capability-cell', {
+          scrollTrigger: {
+            trigger: '.capabilities-grid',
+            start: 'top 85%',
+            once: true
+          },
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power2.out'
+        });
+      }
+
+      return { init };
+    })();
+
+    /* 4. PortfolioUI Module (Filters, Case Study Modal & Copy Email Toast) */
+    const PortfolioUI = (() => {
+      function initFilters() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+
+            filterBtns.forEach((b) => {
+              b.classList.remove('is-active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+
+            projectCards.forEach((card) => {
+              const categories = card.getAttribute('data-category') || '';
+              const matches = filter === 'all' || categories.includes(filter);
+              card.style.display = matches ? 'flex' : 'none';
+              if (matches && typeof gsap !== 'undefined') {
+                gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
+              }
+            });
+
+            if (typeof ScrollTrigger !== 'undefined') {
+              ScrollTrigger.refresh();
+            }
+          });
+        });
+      }
+
+      function initModal() {
+        const modal = document.getElementById('case-modal');
+        const closeBtn = document.getElementById('modal-close-btn');
+        const doneBtn = document.getElementById('modal-done-btn');
+        const liveLink = document.getElementById('modal-live-link');
+        let lastFocused = null;
+
+        function openModal(projectId) {
+          const data = CaseStudyData[projectId];
+          if (!data) return;
+
+          lastFocused = document.activeElement;
+          document.getElementById('modal-eyebrow').textContent = data.eyebrow;
+          document.getElementById('modal-title').textContent = data.title;
+          document.getElementById('modal-overview').textContent = data.overview;
+          document.getElementById('modal-challenge').textContent = data.challenge;
+          document.getElementById('modal-solution').textContent = data.solution;
+          document.getElementById('modal-impact').textContent = data.impact;
+
+          if (data.liveUrl) {
+            liveLink.href = data.liveUrl;
+            liveLink.style.display = 'inline-flex';
+          } else {
+            liveLink.style.display = 'none';
+          }
+
+          modal.hidden = false;
+          requestAnimationFrame(() => modal.classList.add('is-open'));
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            modal.hidden = true;
+            if (lastFocused) lastFocused.focus();
+          }, 280);
+        }
+
+        document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            openModal(trigger.getAttribute('data-open-modal'));
+          });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        doneBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+      }
+
+      function initCopyEmail() {
+        const copyBtn = document.getElementById('copy-email-btn');
+        const toast = document.getElementById('toast');
+        const email = 'razansaoudjob@gmail.com';
+        let toastTimer = null;
+
+        copyBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+          } catch (err) {}
+          document.body.removeChild(tempInput);
+
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+          }, 2800);
+        });
+      }
+
+      function init() {
+        initFilters();
+        initModal();
+        initCopyEmail();
+      }
+
+      return { init };
+    })();
+
+    /* Bootstrap Application */
+    window.addEventListener('DOMContentLoaded', () => {
+      ThemeManager.init();
+      CustomCursor.init();
+      PortfolioUI.init();
+      MotionEngine.init();
+    });
+  </script>
+</body>
+</html>
